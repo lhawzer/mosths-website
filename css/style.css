@@ -1,0 +1,201 @@
+/* MOSTHS website. Colours come from the school seal and the campus welcome sign. */
+@font-face{font-family:Lexend;src:url(../fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-ext.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20C0}
+:root{color-scheme:light;
+  --green:#17472a;--green-deep:#0f331d;--ink:#14241a;--soft:#4b5d51;--line:#cfd9d1;--pale:#eef4ec;
+  --m:#1f1fc4;--o:#0a7886;--s1:#58b130;--t:#ffe414;--h:#ff7a12;--s2:#e3150f;
+  --gutter:max(5vw,18px,calc(50vw - 640px));--head:Lexend,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.6 "Source Sans 3","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,3.7vw,52px);font-weight:700}
+h2{font-size:clamp(27px,2.8vw,40px);font-weight:700}
+h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:66ch}p:last-child{margin-bottom:0}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px;border-radius:3px}
+.green :focus-visible,.foot :focus-visible{outline-color:var(--t)}
+.wrap{max-width:1240px;margin:auto}
+.band{padding:clamp(48px,7vw,104px) var(--gutter)}
+.green{background:var(--green);color:#fff}.green a{color:#fff}
+.pale{background:var(--pale)}
+.lead{font-size:21px;line-height:1.5}
+.note{font-size:15px;color:var(--soft)}.green .note{color:#cfe0d3}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:9}.skip:focus{left:8px;top:8px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:6px;font:600 16px/1.2 var(--head);text-decoration:none;background:var(--green);color:#fff;border:2px solid var(--green);cursor:pointer}
+.btn:hover{background:var(--green-deep)}
+.btn.alt{background:#fff;color:var(--green)}.btn.alt:hover{background:var(--pale)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:12px;font:700 23px/1 var(--head);text-decoration:none;color:var(--green)}
+.brand img{width:50px;height:50px}
+.nav{display:flex;gap:4px}
+.nav a{white-space:nowrap;display:flex;align-items:center;min-height:72px;padding:0 14px;font:500 16px/1 var(--head);text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 var(--c)}
+.nav a:hover,.nav a[aria-current]{box-shadow:inset 0 -6px 0 var(--c)}
+.menu{display:none}
+@media(max-width:860px){
+  .menu{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;border:2px solid var(--green);border-radius:6px;font:600 16px/1 var(--head);color:var(--green)}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 0 16px}
+  .nav.open{display:flex}
+  .nav a{min-height:50px;padding:0 var(--gutter)}
+  .nav a:hover,.nav a[aria-current]{box-shadow:inset 8px 0 0 var(--c)}
+}
+
+/* Home hero: the title sits in the open sky of the campus photo */
+.hero{position:relative;overflow:hidden}
+.hero img{width:100%}
+.hero-text{position:relative;z-index:1;padding:clamp(28px,4vw,56px) var(--gutter) 0}
+.hero h1{color:var(--green)}
+.hero p{margin-top:16px;max-width:44ch}
+@media(min-width:1200px){.hero-text{position:absolute;inset:0 auto auto 0;padding-top:3vw}.hero h1{max-width:15em;width:min-content;min-width:12.2em;font-size:clamp(38px,3.2vw,60px)}.hero p{max-width:19em;line-height:1.4;margin-top:12px}.hero .btns{margin-top:18px}}
+@media(max-width:1199px){.hero img{margin-top:-7vw}}
+
+/* Inner page heading: coloured letters standing on the sign's green base */
+.pagehead{padding-top:clamp(32px,5vw,64px)}
+.pagehead .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--gutter)}
+.pagehead h1{color:var(--green);padding-bottom:28px}
+.sign{display:flex;gap:.05em;font:800 clamp(64px,9vw,132px)/.74 var(--head);flex:none}
+.sign span{color:var(--c);text-shadow:1px 0 0 color-mix(in srgb,var(--c) 72%,#000),2px 1px 0 color-mix(in srgb,var(--c) 72%,#000),4px 1px 0 color-mix(in srgb,var(--c) 72%,#000)}
+.base{position:relative;z-index:1;background:var(--green);color:#fff;border-top:10px solid #e4eae2;padding:26px var(--gutter) 30px}
+.base p{max-width:60ch}.base a{color:#fff}
+@media(max-width:760px){.pagehead .row{flex-direction:column;align-items:flex-start;gap:0}.pagehead h1{padding-bottom:24px}.sign{font-size:19vw}}
+
+/* Six grade levels as blocks, height drawn to scale from zero */
+.blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1vw,14px);align-items:end;margin:0;padding:0;list-style:none}
+.blocks li{text-align:center}
+.blocks b{display:block;font:700 clamp(18px,2.2vw,30px)/1 var(--head);margin-bottom:10px}
+.blocks i{display:flex;align-items:flex-end;justify-content:center;height:calc(var(--n)*clamp(1px,.135vw,1.9px));background:var(--c);font:800 clamp(38px,6.4vw,92px)/.74 var(--head);color:#fff;padding-bottom:16px}
+.blocks li:nth-child(4) i{color:var(--ink)}
+.ledge{background:var(--green);color:#fff;border-top:8px solid #cbd8cb;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1vw,14px);text-align:center;font:600 clamp(12px,1.3vw,17px)/1.2 var(--head);padding:14px 0}
+
+.ledge small{font-size:inherit}
+@media(max-width:600px){.ledge{font-size:15px}.ledge small{display:block;font-size:12px}}
+
+/* Upcoming events */
+.blue{background:var(--m);color:#fff}.blue a:not(.btn){color:#fff}.blue .note{color:#dcdcff}.blue :focus-visible{outline-color:var(--t)}
+.between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.events{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px)}
+.events li{border-top:2px solid #7d7dea;padding-top:20px}
+.events .none{grid-column:1/-1}
+.events .date{display:flex;align-items:baseline;gap:10px;color:var(--t);font:700 24px/1 var(--head);margin-bottom:18px}
+.events .date b{font-weight:800;font-size:clamp(56px,6vw,88px);line-height:.9;letter-spacing:-.04em}
+.events p{margin:8px 0 0}.events .day{font-weight:600}.events .from{font-size:15px;color:#dcdcff}
+@media(max-width:860px){.events{grid-template-columns:minmax(0,1fr);gap:28px}.events li:not(.none){display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px}.events .date{flex-direction:column;gap:6px;margin:0}.events .date b{font-size:52px}}
+
+/* News */
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:26px 0;border-top:1px solid var(--line)}
+.news time,.news .when{font:600 16px/1.6 var(--head);color:var(--soft)}
+.news p{margin-top:8px}
+.feature{background:var(--h);color:#1d0f02;padding:clamp(28px,4vw,52px)}
+.feature h3{font-size:clamp(27px,3vw,40px);line-height:1.1;font-weight:700;margin:10px 0 16px}
+.feature dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:22px 0 0}
+.feature dt{font:700 17px/1.6 var(--head)}.feature dd{margin:0}
+@media(max-width:600px){.news li{grid-template-columns:minmax(0,1fr)}}
+
+/* Timeline */
+.time{list-style:none;margin:0;padding:0}
+.time li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px clamp(24px,4vw,64px);padding:30px 0;border-top:1px solid var(--line)}
+.time strong{font:800 clamp(44px,6vw,84px)/.9 var(--head);letter-spacing:-.03em;color:var(--c)}
+
+/* Facts, figures and bars */
+.facts{margin:0}.facts div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.green .facts div{border-color:#4a7159}
+.facts dt{font-weight:600}.facts dd{margin:0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:0}
+.figs dt{font:800 clamp(48px,6.6vw,92px)/.95 var(--head);letter-spacing:-.04em}
+.figs dd{margin:10px 0 0;line-height:1.4}
+.bars{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:82px minmax(0,1fr) 44px;gap:14px;align-items:center;font-weight:600}
+.bars .n{font:700 19px/1 var(--head);text-align:right}
+.track{display:flex;gap:2px;height:38px}
+.track span{display:flex;align-items:center;padding-left:10px;font-size:15px;font-weight:600;background:var(--green);color:#fff;width:calc(var(--n)/158*100%)}
+.track span+span{background:var(--t);color:var(--ink)}
+.key{display:flex;gap:22px;margin:0 0 20px;font-size:16px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;background:var(--green)}.key span+span::before{background:var(--t)}
+.share{display:flex;margin-top:30px}
+.share div{padding:22px;background:var(--m);color:#fff;width:var(--w)}.share div+div{background:var(--t);color:var(--ink)}
+.share b{display:block;font:800 clamp(22px,3.4vw,46px)/1 var(--head);letter-spacing:-.03em;margin-bottom:8px}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.lists ul{list-style:none;margin:16px 0 0;padding:0}.lists li{padding:11px 0;border-top:1px solid var(--line)}
+.photo{width:100%;height:clamp(220px,36vw,520px);object-fit:cover}
+.seal{width:min(340px,70%);margin:auto}
+@media(max-width:860px){.split,.time li{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.lists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.share div{padding:16px 12px;font-size:16px}.bars li{grid-template-columns:70px minmax(0,1fr) 36px;gap:10px}}
+
+/* Contact */
+.sun{background:var(--t)}
+.sun .split{align-items:end}
+.phone{display:inline-block;font:800 clamp(34px,4vw,56px)/1 var(--head);white-space:nowrap;letter-spacing:-.035em;color:var(--ink);text-decoration-thickness:4px;text-underline-offset:10px;margin:14px 0 22px}
+.map{height:420px;background:var(--pale);border:1px solid var(--line);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px}
+.map iframe{width:100%;height:100%;border:0}.map.on{display:block;padding:0}
+
+.foot{background:var(--green-deep);color:#dbe8dd;padding:52px var(--gutter) 36px;font-size:16px}
+.foot a{color:#fff}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:36px}
+.foot strong{display:block;font:600 18px/1.3 var(--head);color:#fff;margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0}.foot li a{display:inline-block;padding:6px 0}
+.foot img{width:76px;margin-bottom:16px}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.foot,.btns{display:none}}
+
+/* Animation and hover effects. All of it is off for visitors who ask for reduced motion. */
+@media(prefers-reduced-motion:no-preference){
+  .btn,.sign span,.blocks i,.blocks b,.events li,.events .date b,.news h3,.feature,.lists li,.facts div,.track span,.foot a,.seal,.brand img{transition:translate .25s ease,scale .25s ease,rotate .5s ease,color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .25s ease,padding .25s ease}
+
+  /* On page load */
+  .hero img{animation:settle 1.4s ease-out both}
+  .hero-text>*{animation:rise .6s ease-out both}
+  .hero-text>:nth-child(2){animation-delay:.12s}.hero-text>:nth-child(3){animation-delay:.24s}
+  .sign span{animation:stand .55s cubic-bezier(.3,1.5,.6,1) both;animation-delay:calc(var(--i)*70ms)}
+
+  /* On scroll: site.js adds .wait to items below the screen, then .in when they come into view */
+  .wait{opacity:0}
+  .in{animation:rise .6s ease-out both;animation-delay:calc(var(--i,0)*90ms)}
+  .blocks.wait,.bars.wait{opacity:1}.blocks.in,.bars.in{animation:none}
+  .blocks.wait i{clip-path:inset(100% 0 0)}.blocks.wait b{opacity:0}
+  .blocks.in i{animation:grow .8s cubic-bezier(.2,.8,.3,1) both}.blocks.in b{animation:rise .4s ease-out both}
+  .blocks.in li:nth-child(2) *{animation-delay:.08s}.blocks.in li:nth-child(3) *{animation-delay:.16s}.blocks.in li:nth-child(4) *{animation-delay:.24s}.blocks.in li:nth-child(5) *{animation-delay:.32s}.blocks.in li:nth-child(6) *{animation-delay:.4s}
+  .bars.wait .track{clip-path:inset(0 100% 0 0)}.bars.in .track{animation:widen .9s cubic-bezier(.2,.8,.3,1) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes settle{from{opacity:.4;transform:scale(1.05)}}
+@keyframes stand{from{opacity:0;transform:translateY(45%)}}
+@keyframes grow{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@keyframes widen{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+@media(hover:hover){
+  .btn:hover{box-shadow:0 6px 0 rgb(0 0 0/.18);translate:0 -3px}
+  .btn:active{box-shadow:none;translate:0 0}
+  .brand:hover img{rotate:45deg}
+  .sign span{position:relative}
+  .sign span:hover{translate:0 -12px}
+  .sign span:hover::after{content:"";position:absolute;inset:0 0 -14px}
+  .blocks li:hover i,.blocks li:hover b{translate:0 -10px}
+  .events li:not(.none):hover{border-color:var(--t)}
+  .events li:hover .date b{translate:0 -6px}
+  .news li:hover h3{color:var(--o);translate:8px 0}
+  .feature:hover{box-shadow:10px 10px 0 var(--m);translate:-4px -4px}
+  .lists li:hover{padding-left:12px;border-color:var(--green)}
+  .facts div:hover{padding-left:12px}
+  .seal:hover{scale:1.05}
+  .foot a:hover{color:var(--t)}
+}
+@media(min-width:861px){
+  .nav a,.nav a:hover,.nav a[aria-current]{position:relative;box-shadow:none}
+  .nav a::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:var(--c);transform:scaleX(0);transform-origin:left}
+  .nav a:hover::after,.nav a[aria-current]::after{transform:none}
+}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){.nav a::after{transition:transform .25s ease}}
+@media print{.wait{opacity:1}}
+
+/* Demo notice: remove for the official launch */
+.demo{max-width:none;margin:0;padding:10px var(--gutter);background:var(--ink);color:#fff;font-size:16px;font-weight:600;text-align:center}
